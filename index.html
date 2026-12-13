@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GroomFit Report</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0807;--s1:#141110;--s2:#1d1917;--fg:#f7f1e8;--mu:#aa9f92;--ln:rgba(216,184,110,.14);--ln2:rgba(216,184,110,.32);--gold:#c9a84c;--gl:#ecd08a;--rose:#8fb7e8;--good:#93d3a4;--bad:#eaa083;
+--grad:linear-gradient(135deg,#f3dc9c,#cfa94c 55%,#b98c3a);--card:linear-gradient(180deg,rgba(255,244,225,.045),rgba(255,244,225,.012));--serif:'Cormorant Garamond',Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{background:var(--bg);color:var(--fg);font:300 16px/1.6 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(900px 520px at 85% -60px,rgba(143,183,232,.13),transparent 70%),radial-gradient(800px 560px at 0 120px,rgba(201,168,76,.12),transparent 70%);background-repeat:no-repeat}
+[hidden]{display:none!important}
+.wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12}
+h1{font-size:clamp(42px,7vw,76px);font-weight:500;letter-spacing:-.01em;margin:12px 0 14px}
+h1 em{font-weight:500;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+h2{font-size:clamp(32px,5vw,42px);margin-bottom:6px}h3{font-size:25px}
+a{color:var(--gl)}
+.brand{font:600 28px var(--serif);color:var(--rose);text-decoration:none;letter-spacing:.01em}
+.by{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mu);margin-left:9px}
+.eyebrow{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.mu{color:var(--mu)}.sm{font-size:13.5px}
+
+/* header */
+nav{position:sticky;top:0;z-index:5;background:rgba(10,8,7,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;padding-bottom:14px}
+nav .logo{white-space:nowrap}
+.navbtns{display:flex;gap:4px;overflow-x:auto;max-width:100%;padding:2px}
+nav .navbtns a{color:var(--mu);text-decoration:none;font-size:14px;font-weight:400;white-space:nowrap;border:1px solid transparent;border-radius:999px;padding:7px 15px;transition:color .2s,border-color .2s}
+nav .navbtns a:hover{color:var(--fg);border-color:var(--ln2)}
+nav .navbtns a.now{background:var(--grad);color:#1b1406;font-weight:500}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;padding-top:64px;padding-bottom:30px;animation:rise .7s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.count{width:210px;height:210px;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--ln2);
+background:radial-gradient(circle at 50% 30%,rgba(236,208,138,.14),rgba(236,208,138,.02) 70%);box-shadow:0 0 0 10px rgba(201,168,76,.045),0 30px 70px rgba(0,0,0,.55)}
+.count b{font:500 76px/1 var(--serif);color:var(--gl)}
+.count span{max-width:120px;line-height:1.35}
+.journey{margin-top:28px;max-width:470px}
+.journey .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mu)}
+.journey .ends b{font-weight:500;color:var(--fg)}
+.journey .bar{height:6px;border-radius:9px;background:var(--s2);margin:10px 0 9px;overflow:hidden}
+.journey .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--rose),var(--gl))}
+
+/* sections */
+section{padding-top:84px}
+section>.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+section>.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+.tile{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:20px 20px 18px;min-width:0}
+.tile b{display:block;font:600 36px/1.1 var(--serif);color:var(--fg);margin:12px 0 4px}
+#tiles .tile:first-child{border-color:var(--ln2);background:linear-gradient(160deg,rgba(236,208,138,.16),rgba(143,183,232,.05))}
+#tiles .tile:first-child b{color:var(--gl)}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:26px;margin-top:16px}
+.card h3{margin-bottom:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.two>*{min-width:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums;margin-top:14px}
+th{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--mu);font-weight:500;text-align:right;padding:0 0 12px 12px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td{padding:11px 0 11px 12px;border-top:1px solid var(--ln);text-align:right}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.chart{position:relative;margin-top:14px}.chart svg{display:block;width:100%;height:auto}
+.tip{position:absolute;pointer-events:none;background:#000;border:1px solid var(--gold);border-radius:10px;padding:6px 11px;font-size:13px;white-space:nowrap;transform:translate(-50%,-115%)}
+
+/* controls */
+button,input,textarea{font:inherit;color:var(--fg)}
+button{cursor:pointer;background:var(--card);border:1px solid var(--ln);border-radius:999px;padding:8px 18px;transition:border-color .2s,transform .15s}
+button:hover{border-color:var(--ln2)}button:active{transform:scale(.98)}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gl);outline-offset:2px}
+.primary{background:var(--grad);border-color:transparent;color:#1b1406;font-weight:500}
+input,textarea{background:var(--s2);border:1px solid var(--ln);border-radius:999px;padding:11px 18px;min-width:0}
+.form{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.form .grow{flex:1 1 220px}
+
+/* week explorer */
+.rail{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 16px;margin-top:24px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--ln2) transparent}
+.wk{flex:0 0 auto;text-align:left;border-radius:18px;padding:13px 20px;scroll-snap-align:start}
+.wk b{display:block;font:600 19px/1.2 var(--serif);white-space:nowrap}
+.wk span{display:block;font-size:12px;color:var(--mu);white-space:nowrap;margin-top:3px}
+.wk[aria-pressed=true]{border-color:var(--gold);background:linear-gradient(160deg,rgba(236,208,138,.2),rgba(236,208,138,.04))}.wk[aria-pressed=true] b{color:var(--gl)}
+#weekHead .tiles{margin-top:8px}
+.tabs{display:inline-flex;max-width:100%;gap:4px;margin-top:34px;padding:5px;border:1px solid var(--ln);border-radius:999px;background:var(--s1);overflow-x:auto}
+.tabs button{border:0;background:none;color:var(--mu);white-space:nowrap;padding:9px 22px}
+.tabs button[aria-selected=true]{background:var(--grad);color:#1b1406;font-weight:500}
+.days{display:flex;gap:8px;overflow-x:auto;padding:22px 0 6px}
+.day{flex:1 0 66px;border-radius:16px;padding:10px 6px;text-align:center;line-height:1.35}
+.day b{display:block;font-weight:500}.day span{font-size:11.5px;color:var(--mu)}
+.day[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#17110a}.day[aria-pressed=true] span{color:#6a5c48}
+.sum{display:flex;flex-wrap:wrap;gap:14px 44px;padding:22px 26px;margin:18px 0 14px;border-radius:22px;border:1px solid var(--ln2);background:linear-gradient(120deg,rgba(236,208,138,.13),rgba(143,183,232,.06))}
+.sum b{display:block;font:600 36px/1.05 var(--serif);color:var(--gl);margin-bottom:4px}
+.meal{display:grid;grid-template-columns:118px 1fr auto;gap:22px;padding:22px 26px;margin-top:12px;border:1px solid var(--ln);border-radius:20px;background:var(--card);align-items:start}
+.meal>.eyebrow{font:500 italic 23px/1.2 var(--serif);letter-spacing:0;text-transform:none;color:var(--rose)}
+.meal ul,.opt ul{list-style:none}
+.meal li,.opt li{position:relative;padding:2px 0 2px 16px}
+.meal li::before,.opt li::before{content:"";position:absolute;left:0;top:.95em;width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:.7}
+.macro{text-align:right;white-space:nowrap}
+.macro b{display:block;font:600 30px/1 var(--serif);color:var(--gl)}
+.macro span{font-size:12.5px;color:var(--mu)}
+.group{margin-top:30px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.opt{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:18px}
+.opt .eyebrow{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ex{display:grid;grid-template-columns:34px 1fr auto;gap:16px;padding:18px 22px;margin-top:10px;border:1px solid var(--ln);border-radius:18px;background:var(--card);align-items:center}
+.ex .n{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid var(--ln2);color:var(--gl);font:600 17px var(--serif)}
+.ex h4{font-weight:400;font-size:16.5px}
+.ex .set{text-align:right;max-width:250px}
+.ex .set b{display:block;font:600 24px/1.15 var(--serif);color:var(--gl)}
+details{margin-top:18px;border:1px solid var(--ln);border-radius:18px;padding:16px 22px}
+summary{cursor:pointer;color:var(--gl);font-size:14.5px;font-weight:400}
+details p{margin-top:10px}
+.log{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:22px 26px;margin-top:14px}
+.log h3{margin-top:4px}
+.log .lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));column-gap:32px;margin-top:12px}
+.log .lines div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--ln);font-size:14px}
+.log .lines span:last-child{text-align:right;color:var(--mu)}
+#log .card{padding-top:12px}
+
+footer{margin-top:100px;border-top:1px solid var(--ln);padding:44px 0 90px;text-align:center}
+footer p{margin-top:8px}footer .brand{font-size:34px}
+
+/* lock screen */
+.lock{width:min(400px,calc(100% - 36px));margin:14vh auto 40px;padding:44px 30px 30px;text-align:center;border:1px solid var(--ln2);border-radius:28px;background:var(--card);box-shadow:0 40px 90px rgba(0,0,0,.6);animation:rise .6s ease both}
+.lock .brand{display:block;font-size:46px;line-height:1}
+.lock .by{display:block;margin:8px 0 0}
+.lock .tag{font:500 italic 21px var(--serif);color:var(--gl);margin-top:22px}
+.lock input{width:100%;margin:0 0 10px;text-align:center}.lock #vname{margin-top:22px}.lock button{width:100%;padding:12px}
+.lock p[role=status]{margin-top:12px;min-height:1.5em}
+
+/* assistant */
+#botbtn{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:9;padding:13px 24px;box-shadow:0 12px 34px rgba(0,0,0,.7)}
+#bot{position:fixed;right:16px;bottom:16px;z-index:10;width:min(430px,calc(100vw - 32px));height:min(640px,calc(100vh - 32px));height:min(640px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--s1);border:1px solid var(--ln2);border-radius:26px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.75)}
+#bot .top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--ln)}
+#bot .top button{padding:5px 15px;font-size:13.5px}
+#thread{flex:1;min-height:0;overflow-y:auto;position:relative;overflow-wrap:anywhere;font-size:14.5px;margin-top:6px}
+.msg{padding:12px 16px;border-radius:18px 18px 18px 6px;margin-top:10px;max-width:88%;white-space:pre-wrap;background:var(--s2)}
+.msg.me{margin-left:auto;border-radius:18px 18px 6px 18px;background:var(--grad);color:#1b1406;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+#bchips{flex-wrap:nowrap;overflow-x:auto;padding:12px 0 0}#bchips button{white-space:nowrap;font-size:12.5px;padding:6px 13px;flex:0 0 auto}
+#bot .form{flex-wrap:nowrap;margin-top:10px}
+
+@media(max-width:820px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){
+html{scroll-padding-top:136px}
+.wrap{padding:0 16px}
+input,textarea{font-size:16px!important}
+button{min-height:40px;touch-action:manipulation}
+nav .wrap{display:block;padding-top:8px;padding-bottom:9px}
+nav .logo{display:block;margin-bottom:6px}nav .brand{font-size:23px}
+.navbtns{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;overflow:visible;padding:0}
+nav .navbtns a{grid-column:span 2;display:flex;align-items:center;justify-content:center;min-height:38px;padding:4px 6px;font-size:13px;border-color:var(--ln)}
+nav .navbtns a#navweek,nav .navbtns a#navask{grid-column:span 3}
+.hero{grid-template-columns:1fr;text-align:center;gap:30px;padding-top:36px}
+.journey{margin:24px auto 0;text-align:left}
+.count{width:172px;height:172px;margin:0 auto}.count b{font-size:62px}
+section{padding-top:60px}
+.tiles{gap:10px}.tile{padding:15px 14px;border-radius:18px}.tile b{font-size:28px}.tile .eyebrow{letter-spacing:.14em;font-size:10px}
+.card{padding:18px}
+.tabs{display:flex}.tabs button{flex:1 0 auto;padding:8px 10px;font-size:14px}
+.sum{gap:14px 26px;padding:18px}.sum b{font-size:30px}
+.meal{grid-template-columns:1fr auto;gap:10px 14px;padding:18px}.meal>.eyebrow{grid-column:1}.meal>ul{grid-column:1/-1;order:3}.macro{grid-column:2;grid-row:1}.macro b{font-size:26px}
+.ex{grid-template-columns:30px 1fr;gap:6px 12px;padding:16px;align-items:start}.ex .n{width:30px;height:30px}.ex .set{grid-column:2;text-align:left;max-width:none}
+.log{padding:18px}
+#bot{inset:0;width:100%;height:100vh;height:100dvh;border:0;border-radius:0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+#botbtn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.hello{font:500 italic clamp(22px,3.4vw,29px)/1.3 var(--serif);color:var(--rose);margin-top:14px}
+.momentum{margin-top:90px;text-align:center}
+.momentum #momentum{font:500 italic clamp(32px,5.5vw,50px)/1.2 var(--serif);color:var(--gl);margin-bottom:8px}
+.momentum+footer{margin-top:56px}
+#wabtn{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#25d366;color:#05230f;font-weight:500;text-decoration:none;box-shadow:0 12px 34px rgba(0,0,0,.7)}
+.promo{margin-top:56px}
+.promo{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;width:calc(100% - 48px);max-width:972px;padding-top:28px;padding-bottom:28px;border:1px solid var(--ln2);border-radius:24px;background:linear-gradient(120deg,rgba(143,183,232,.16),rgba(236,208,138,.1))}
+.promo>div{flex:1 1 320px}.promo h3{font-size:34px;font-style:italic;font-weight:500;color:var(--rose);margin:4px 0}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:999px;background:var(--grad);color:#1b1406;font-weight:500;text-decoration:none}
+@media(max-width:640px){#wabtn{left:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.promo{width:calc(100% - 32px);text-align:center}.promo .cta{width:100%}}
+footer{text-align:left;background:linear-gradient(180deg,transparent,rgba(201,168,76,.06))}
+.fgrid{display:grid;grid-template-columns:1fr 1.4fr 1.1fr;gap:36px}
+footer h4{margin-bottom:6px}footer .fgrid p{margin-top:10px}
+footer .fgrid a{text-decoration:none}footer .fgrid a:hover{text-decoration:underline}
+.ghost{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 22px;border:1px solid var(--gold);border-radius:999px}
+.notice{margin-top:34px;padding:16px 20px;border:1px solid var(--ln2);border-radius:14px;text-align:center;color:var(--gl)}
+.legal{text-align:center;margin-top:18px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr;gap:28px;text-align:center}}
+</style>
+</head>
+<body>
+<form class="lock" id="lock"><span class="brand">GroomFit</span><p class="tag">Transform before your wedding.</p><input type="text" id="vname" placeholder="Your name" aria-label="Your name" autocomplete="name" maxlength="60" required><input type="password" id="pw" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button class="primary" id="open">Open report</button><p class="sm mu" id="lstat" role="status"></p><p class="sm mu" id="lnote" hidden>Your name and what you do here are recorded by GroomFit.</p></form>
+<div id="app" hidden>
+<nav><div class="wrap"><span class="logo"><a class="brand" href="https://www.groomfit.in/">GroomFit</a></span><div class="navbtns"><a href="#progress">Progress</a><a href="#plan">Plan &amp; history</a><a href="#log">Weigh-ins</a><a href="#plan" id="navweek" class="now">Current week</a><a href="#" id="navask">Ask</a></div></div></nav>
+<div class="wrap hero">
+  <div><div class="eyebrow" id="who"></div><p class="hello" id="hello"></p><h1>Your transformation,<br><em>week by week</em></h1><p class="mu" id="sub">Loading your report…</p><div class="journey" id="journey"></div></div>
+  <div class="count"><b id="days">–</b><span class="sm mu">days to your wedding</span></div>
+</div>
+<main class="wrap">
+<section id="progress">
+  <div class="eyebrow">Where you are</div><h2>Progress</h2>
+  <div class="tiles" id="tiles"></div>
+  <div class="card"><div class="eyebrow">Weight, kg</div><div class="chart" id="chart"></div><p class="sm mu">Readings come from different scales and times of day, so look at the trend more than any one point.</p></div>
+  <div class="two">
+    <div class="card"><h3>Body scan</h3><p class="sm mu" id="bcaNote"></p><div class="scroll"><table id="bca"></table></div><p class="sm mu" id="bcaT"></p></div>
+    <div>
+      <div class="card"><h3>Strength, first weeks</h3><table id="strength"></table><p class="sm mu">First and best sets you reported, 29 Sep to 13 Oct. No weights have been shared since the restart.</p></div>
+      <div class="card"><h3>Starting measurements</h3><table id="measure"></table></div>
+    </div>
+  </div>
+</section>
+<section id="plan">
+  <div class="eyebrow">Week by week</div><h2>Plans &amp; history</h2>
+  <p class="mu">Pick a week to see its diet, training and what you did.</p>
+  <div class="rail" id="rail"></div>
+  <div id="weekHead"></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panel"></div>
+</section>
+<section id="log">
+  <div class="eyebrow">Every reading</div><h2>Weigh-ins</h2>
+  <div class="card">
+            <div class="scroll"><table id="wtable"></table></div>
+  </div>
+</section>
+</main>
+<div class="wrap momentum"><p id="momentum"></p><p class="mu" id="momentumSub"></p></div>
+<aside class="wrap promo"><div><div class="eyebrow">For your big day</div><h3>Invite Affair</h3><p class="mu">Your transformation is under way. Are your wedding invitations? Let Invite Affair help you invite your people in style.</p></div><a class="cta" id="invbtn" target="_blank" rel="noopener noreferrer" href="https://www.groomfit.in/invite-affair/#inside">Explore Invite Affair</a></aside>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><span class="brand">GroomFit</span><p class="mu sm">Transform before your wedding.</p>
+      <p class="sm"><a target="_blank" rel="noopener" href="https://wa.me/919588859960">WhatsApp +91 95888 59960</a><br><a target="_blank" rel="noopener" href="https://www.groomfit.in/">groomfit.in</a></p></div>
+    <div><h4 class="eyebrow">Privacy</h4>
+      <p class="mu sm">This report is personal and password protected. Please do not share the link and password with others.</p></div>
+    <div><h4 class="eyebrow">Have an objection?</h4>
+      <p class="mu sm">If something here is wrong, or you want your information corrected or removed, get in touch with us.</p>
+      <a class="ghost" id="objbtn" target="_blank" rel="noopener" href="https://wa.me/919588859960?text=Hi%20GroomFit%2C%20I%20have%20a%20concern%20about%20my%20report.">Get in touch</a></div>
+  </div>
+  <p class="notice">Facts might not be perfect. Please contact your coach in case of any issues.</p>
+  <p class="mu sm legal">This is coaching guidance, not medical advice.<br>© 2026 GroomFit</p>
+</div></footer>
+<a id="wabtn" target="_blank" rel="noopener" href="https://wa.me/919588859960">WhatsApp us</a>
+<button class="primary" id="botbtn" type="button" hidden>Ask a question</button>
+<aside id="bot" aria-label="GroomFit assistant" hidden><div class="top"><h3>Ask GroomFit</h3><button type="button" id="botclose">Close</button></div><div id="thread" aria-live="polite"></div><div id="bchips" class="chips"></div><form class="form" id="bform"><input class="grow" id="bq" placeholder="What did I eat on 5 Oct?" maxlength="200" aria-label="Your question"><button class="primary">Ask</button></form></aside>
+</div>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DAY=864e5,MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const t=s=>Date.parse(s+'T00:00:00Z');
+const fmt=s=>{const d=new Date(t(s));return d.getUTCDate()+' '+MON[d.getUTCMonth()]};
+const now=new Date(),today=new Date(now.getTime()-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+let D,weeks,wi=0,tab='food',day=0,extraW=[],notes=[],db=null,canWrite=false,sample=null,chat=[];
+
+const weighins=()=>{const m=new Map(D.weighins.map(w=>[w.date,w]));extraW.forEach(w=>m.set(w.date,w));return [...m.values()].sort((a,b)=>a.date.localeCompare(b.date))};
+
+/* ---------- progress ---------- */
+function progress(){
+  const w=weighins(),last=w[w.length-1],left=Math.max(0,Math.ceil((t(D.wedding)-t(today))/DAY));
+  $('days').textContent=left;
+  const diff=last.kg-D.start,sign=v=>v>0?'+':v<0?'−':'';
+  const tile=(k,v,s)=>`<div class="tile"><span class="eyebrow">${k}</span><b>${v}</b><span class="sm mu">${s}</span></div>`;
+  const scan=D.inbody.rows[1][2],sd=D.inbody.dates,recent=D.logs.filter(l=>l.date>='2026-12-04').length;
+  $('tiles').innerHTML=tile('Latest weight',last.kg+' kg','on '+fmt(last.date))+tile('Since sign-up',sign(diff)+Math.abs(diff).toFixed(1)+' kg','from '+D.start+' kg')+tile('Body fat',scan[scan.length-1]+'%','scan '+sd[sd.length-1]+' · '+scan[0]+'% on '+sd[0])+tile('Since restart',recent,'sessions from 4 Dec');
+  $('journey').innerHTML=`<p class="sm mu">Your goal</p><p class="hello" style="margin-top:2px">${esc(D.goal)}</p>`;
+  $('momentumSub').textContent=recent+' sessions since you restarted. Keep the diet tight and log your weight. '+left+' days to go.';
+  chart(w);
+  $('wtable').innerHTML='<tr><th>Date</th><th>kg</th><th>Note</th></tr>'+w.slice().reverse().map(x=>`<tr><td>${fmt(x.date)}</td><td>${esc(x.kg)}</td><td class="mu">${esc(x.note)}</td></tr>`).join('');
+}
+function chart(w){
+  const box=$('chart'),W=Math.max(300,box.clientWidth||900),H=W<500?240:300,L=34,R=28,T=22,B=28;
+  const x0=t(w[0].date),x1=Math.max(t(today),t(w[w.length-1].date)),lo=Math.floor(Math.min(...w.map(p=>p.kg))-1),hi=Math.ceil(Math.max(...w.map(p=>p.kg))+1);
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B),last=w[w.length-1];
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight from ${w[0].kg} kg to ${last.kg} kg">`;
+  for(let v=lo+1;v<=hi;v+=2)s+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(216,184,110,.12)"/><text x="0" y="${Y(v)+4}" fill="#a39a88" font-size="12">${v}</text>`;
+  ['2026-10-01','2026-11-01','2026-12-01'].forEach(m=>{if(t(m)>x0)s+=`<text x="${X(t(m))}" y="${H-6}" fill="#a39a88" font-size="12" text-anchor="middle">${MON[+m.slice(5,7)-1]}</text>`});
+  const pts=w.map(p=>X(t(p.date))+','+Y(p.kg)).join(' ');
+  s+=`<defs><linearGradient id="wfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ecd08a" stop-opacity=".22"/><stop offset="1" stop-color="#ecd08a" stop-opacity="0"/></linearGradient></defs><polygon fill="url(#wfill)" points="${X(x0)},${H-B} ${pts} ${X(t(last.date))},${H-B}"/>`;
+  s+=`<polyline fill="none" stroke="#e8c96a" stroke-width="2.5" stroke-linejoin="round" points="${pts}"/>`;
+  w.forEach(p=>s+=`<circle cx="${X(t(p.date))}" cy="${Y(p.kg)}" r="4" fill="#e8c96a" stroke="#121212" stroke-width="2"/>`);
+  s+=`<text x="${X(t(last.date))}" y="${Y(last.kg)+22}" fill="#f5f0e8" font-size="13" text-anchor="middle">${last.kg}</text>`;
+  box.innerHTML=s+'</svg><div class="tip" hidden></div>';
+  const svg=box.querySelector('svg'),tip=box.querySelector('.tip');
+  svg.onpointermove=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;
+    const p=w.reduce((a,b)=>Math.abs(X(t(b.date))-px)<Math.abs(X(t(a.date))-px)?b:a);
+    tip.hidden=false;tip.style.left=Math.min(r.width-70,Math.max(70,X(t(p.date))*r.width/W))+'px';tip.style.top=Y(p.kg)*r.height/H+'px';tip.textContent=fmt(p.date)+' · '+p.kg+' kg'};
+  svg.onpointerleave=()=>tip.hidden=true;
+}
+function statics(){
+  $('sub').textContent='Updated '+fmt(D.updated)+' · Coach '+D.coach+' · Wedding '+D.events.map(e=>e[0]).join(', ')+' 2027';
+  const b=D.inbody;$('bcaNote').textContent=b.note;$('bcaT').textContent=b.targets;
+  $('bca').innerHTML=`<tr><th>Measure</th>${b.dates.map(x=>`<th>${x}</th>`).join('')}<th>Change</th></tr>`+b.rows.map(([n,u,v,dir])=>{const have=v.filter(x=>x!=null),d=+(have[have.length-1]-have[0]).toFixed(1),full=v[v.length-1]!=null;const cls=!d||!dir||!full?'mu':(d*dir>0?'good':'bad');return `<tr><td>${n} <span class="mu sm">${u}</span></td>${v.map(x=>`<td>${x??'–'}</td>`).join('')}<td class="${cls}">${full?(d>0?'+':d<0?'−':'')+Math.abs(d):'–'}</td></tr>`}).join('');
+  $('strength').innerHTML=D.strength.map(([n,a,ad,c,cd])=>`<tr><td>${n}</td><td class="mu">${a}<br><span class="sm">${ad}</span></td><td>${c}<br><span class="sm mu">${cd}</span></td></tr>`).join('');
+  $('measure').innerHTML=D.measure.rows.map(([n,v])=>`<tr><td>${n}</td><td>${v} cm</td></tr>`).join('')+`<tr><td class="mu sm">Taken ${D.measure.date} · height ${D.height} cm</td><td></td></tr>`;
+}
+
+/* ---------- week explorer ---------- */
+const inWeek=(d,w)=>d>=w.start&&d<=w.end;
+const weekLogs=w=>D.logs.filter(l=>inWeek(l.date,w));
+function rail(){
+  $('rail').innerHTML=weeks.map((w,i)=>`<button class="wk" aria-pressed="${i===wi}" data-w="${i}"><b>${fmt(w.start)} – ${fmt(w.end)}</b><span>${inWeek(today,w)?'This week · ':w.start>today?'Next · ':''}${esc(w.phase)}</span></button>`).join('');
+  const el=$('rail').children[wi];$('rail').scrollLeft=el.offsetLeft-$('rail').offsetLeft-40;
+}
+function head(){
+  const w=weeks[wi],p=D.diets[w.diet],tr=D.training[w.train],n=weekLogs(w).length,kg=weighins().filter(x=>inWeek(x.date,w));
+  const tile=(k,v,s)=>`<div class="tile"><span class="eyebrow">${k}</span><b>${esc(v)}</b><span class="sm mu">${esc(s)}</span></div>`;
+  $('weekHead').innerHTML=`<div class="tiles">`+tile('Diet',p?p.name:'–',p?'sent '+p.sent:'no diet this week')+tile('Training',tr.name,tr.sent==='-'?'no plan this week':'sent '+tr.sent)+tile('Sessions logged',n,'this week')+tile('Weigh-in',kg.length?kg[kg.length-1].kg+' kg':'–',kg.length?fmt(kg[kg.length-1].date):'none this week')+`</div><p class="mu sm" style="margin-top:14px">${esc(w.food)}</p>`;
+  $('tabs').innerHTML=[['food','Nutrition'],['train','Training'],['did','What you did']].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-tab="${k}">${l}</button>`).join('');
+}
+const dayPills=(w,extra)=>`<div class="days">`+DN.map((n,i)=>`<button class="day" aria-pressed="${day===i}" data-d="${i}"><b>${n}</b><span>${fmt(new Date(t(w.start)+i*DAY).toISOString().slice(0,10))}</span></button>`).join('')+(extra?`<button class="day" aria-pressed="${day===7}" data-d="7"><b>Swaps</b><span>options</span></button>`:'')+`</div>`;
+const items=f=>f.split(/\s*(?:\+|;|,(?![^(]*\)))\s*/).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join('');
+function optionsHTML(list){return list.map(g=>`<div class="group"><h3>${g.m} <span class="mu sm">pick one</span></h3><div class="opts">`+g.options.map(o=>`<div class="opt"><div class="eyebrow"><span>Option ${o.o}</span><span>${o.kcal} kcal</span></div><ul>${items(o.food)}</ul><p class="sm mu" style="margin-top:8px">${['p','c','f'].filter(k=>o[k]!=null).map(k=>k.toUpperCase()+' '+o[k]+' g').join(' · ')}</p></div>`).join('')+`</div></div>`).join('')}
+function food(w){
+  const p=D.diets[w.diet];
+  if(!p)return `<p class="mu" style="margin-top:24px">No diet plan was running this week.</p>`;
+  if(day===7)day=0;
+  let h=`<p class="mu" style="margin-top:20px">${esc(p.name)} · sent ${esc(p.sent)}. ${esc(p.style)}.</p>`+dayPills(w,false);
+  const d=p.days[day];
+  if(!d)return h+`<p class="mu" style="padding-top:22px">No menu was sent for this day.</p>`;
+  return h+d.meals.map(m=>`<div class="meal"><div class="eyebrow">${m.m}</div><ul>${items(m.food)}</ul><span></span></div>`).join('');
+}
+function train(w){
+  const p=D.training[w.train],s=p.days[DN[day===7?0:day]];
+  let h=`<p class="mu" style="margin-top:20px">${esc(p.name)} · ${esc(p.summary)}</p>`+dayPills(w,false);
+  h+=`<div style="padding:22px 0 14px"><h3>${esc(s.name)}</h3><p class="mu">${esc(s.focus)}</p></div>`;
+  h+=s.ex.map((e,i)=>`<div class="ex"><span class="n">${i+1}</span><div><h4>${esc(e.n)}</h4><p class="sm mu">${esc(e.cue)}</p></div><div class="set"><b>${esc(e.s)}</b><span class="sm mu">${esc([e.tempo&&'tempo '+e.tempo,e.rest&&e.rest!=='—'&&'rest '+e.rest].filter(Boolean).join(' · '))}</span></div></div>`).join('');
+  if(s.notes&&s.notes.length)h+=`<details><summary>Warm-up, cardio and coach notes</summary>${s.notes.map(n=>`<p class="sm mu">${esc(n)}</p>`).join('')}</details>`;
+  return h;
+}
+function did(w){
+  const l=weekLogs(w),mine=notes.filter(n=>inWeek(n.date,w));
+  let h=l.concat(mine.map(n=>({date:n.date,title:'Note',note:n.text,ex:[]}))).sort((a,b)=>a.date.localeCompare(b.date)).map(x=>`<article class="log"><div class="eyebrow">${DN[new Date(t(x.date)).getUTCDay()]} ${fmt(x.date)}</div><h3>${esc(x.title)}</h3>${x.note?`<p class="sm mu">${esc(x.note)}</p>`:''}${x.ex.length?`<div class="lines">${x.ex.map(([a,b])=>`<div><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}</div>`:''}</article>`).join('');
+  if(!h)h=`<p class="mu" style="margin-top:24px">${w.end>=today?'Nothing logged yet for this week.':'No sessions were shared this week.'}</p>`;
+  if(canWrite)h+=`<form class="form" id="nform"><input type="date" id="nd" required min="${w.start}" max="${w.end}" value="${inWeek(today,w)?today:w.start}" aria-label="Date"><input class="grow" id="nt" required maxlength="600" placeholder="Add a session or food note" aria-label="Note"><button class="primary">Add note</button></form><p class="sm mu" id="nstat" role="status"></p>`;
+  return h;
+}
+function panel(){
+  const w=weeks[wi];
+  let h=(tab==='food'?food:tab==='train'?train:did)(w);
+  const ex=D.extras.filter(e=>w.extras.includes(e.id)&&(tab==='food'?/^travel(day|food)$|^multiday$/.test(e.id):tab==='train'?/^(mobility|travelwork|hotel)$/.test(e.id):false));
+  h+=ex.map(e=>`<details><summary>${esc(e.name)} · sent ${esc(e.sent)}</summary>${e.items.map(i=>`<div class="ex"><span class="n">·</span><div><h4>${esc(i.n)}</h4><p class="sm mu">${esc(i.cue)}</p></div><div class="set"><span class="sm">${esc(i.s)}</span></div></div>`).join('')}</details>`).join('');
+  $('panel').innerHTML=h;
+  const on=$('panel').querySelector('.day[aria-pressed=true]');if(on)on.parentNode.scrollLeft=on.offsetLeft-on.parentNode.offsetLeft-90;
+}
+function show(){head();panel()}
+$('rail').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;wi=+b.dataset.w;[...$('rail').children].forEach((c,i)=>c.setAttribute('aria-pressed',i===wi));show()};
+$('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;if(day===7)day=0;show()};
+$('panel').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;day=+b.dataset.d;panel()};
+/* ---------- start ---------- */
+/* ---------- assistant: answers from the report data ---------- */
+const MONTHS={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const addDays=(d,n)=>new Date(t(d)+n*DAY).toISOString().slice(0,10);
+const dow=d=>new Date(t(d)).getUTCDay();
+const nice=d=>DN[dow(d)]+' '+fmt(d);
+const iso=(day,mon)=>{const y=mon>=9?2026:2027,d=`${y}-${String(mon).padStart(2,'0')}-${String(day).padStart(2,'0')}`;return !isNaN(t(d))&&new Date(t(d)).getUTCDate()===day?d:null};
+
+function findDates(q){
+  const M='(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*';
+  let m,out=[];
+  // ranges like "3-8 nov" or "3 nov to 8 nov"
+  if(m=q.match(new RegExp(`(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:${M})?\\s*(?:-|–|to|till|until)\\s*(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:of\\s+)?${M}`))){
+    const a=iso(+m[1],MONTHS[m[2]||m[4]]),b=iso(+m[3],MONTHS[m[4]]);
+    if(a&&b&&a<=b){for(let d=a;d<=b&&out.length<31;d=addDays(d,1))out.push(d);return{dates:out}}
+  }
+  for(const re of [new RegExp(`(\\d{1,2})(?:st|nd|rd|th)?\\s*(?:of\\s+)?${M}`,'g'),new RegExp(`${M}\\s*(\\d{1,2})(?:st|nd|rd|th)?\\b`,'g')]){
+    for(const x of q.matchAll(re)){const dayFirst=/^\d/.test(x[0]),d=iso(+x[dayFirst?1:2],MONTHS[x[dayFirst?2:1]]);if(d)out.push(d)}
+    if(out.length)return{dates:[...new Set(out)]};
+  }
+  if(m=q.match(/\b(\d{1,2})\/(\d{1,2})\b/)){const d=iso(+m[1],+m[2]);if(d)return{dates:[d]}}
+  if(/day before yesterday/.test(q))return{dates:[addDays(today,-2)]};
+  if(/yesterday/.test(q))return{dates:[addDays(today,-1)]};
+  if(/today|tonight/.test(q))return{dates:[today]};
+  if(/tomorrow/.test(q))return{dates:[addDays(today,1)]};
+  const span=(a,n)=>Array.from({length:n},(_,i)=>addDays(a,i)),mon=addDays(today,-dow(today));
+  if(/this week/.test(q))return{dates:span(mon,7)};
+  if(/last week/.test(q))return{dates:span(addDays(mon,-7),7)};
+  if(/next week/.test(q))return{dates:span(addDays(mon,7),7)};
+  if(m=q.match(/week\s*(\d)/)){const w=weeks.find(w=>D.training[w.train].name==='Week '+m[1]);if(w){const all=weeks.filter(x=>x.train===w.train);return{dates:span(w.start,all.length*7),week:'Week '+m[1]}}}
+  const days=['sun','mon','tue','wed','thu','fri','sat'];
+  if(m=q.match(/\b(mon|tues?|wed(nes)?|thu(rs)?|fri|satur|sat|sun)(day)?\b/)){const i=days.indexOf(m[1].slice(0,3));let d=addDays(mon,i);const future=/should|next|plan|will|is my|whats/.test(q);if(future&&d<today)d=addDays(d,7);if(!future&&d>today)d=addDays(d,-7);return{dates:[d],ask:m[0]}}
+  if(m=q.match(new RegExp(`\\b(?:in|during|for|of)\\s+${M}\\b`))){const n=MONTHS[m[1]],s=iso(1,n);if(s){for(let d=s;+d.slice(5,7)===n;d=addDays(d,1))out.push(d);return{dates:out,month:true}}}
+  return{dates:[]};
+}
+
+const weekOf=d=>weeks.find(w=>inWeek(d,w));
+const macroLine=o=>[o.kcal!=null&&o.kcal+' kcal',o.p!=null&&'P '+o.p+' g',o.c!=null&&'C '+o.c+' g',o.f!=null&&'F '+o.f+' g'].filter(Boolean).join(', ');
+function plannedFood(d,meal){
+  const w=weekOf(d);if(!w)return'';const p=D.diets[w.diet];if(!p)return'No diet plan was running then.';
+  const x=p.days[dow(d)];if(!x)return'No menu was sent for that day.';
+  return `Planned menu (${p.name}):\n`+x.meals.filter(m=>!meal||m.m.toLowerCase()===meal).map(m=>`• ${m.m}: ${m.food}`).join('\n');
+}
+function plannedTraining(d){
+  const w=weekOf(d);if(!w)return'';const p=D.training[w.train],s=p.days[DN[dow(d)]];
+  return `Planned training (${p.name}): ${s.name}`+(s.ex.length?'\n'+s.ex.map(e=>`• ${e.n}: ${e.s}`).join('\n'):' – '+s.focus);
+}
+const sessions=d=>D.logs.filter(l=>l.date===d);
+const sessionText=l=>`${l.title}${l.note?' – '+l.note:''}`+(l.ex.length?'\n'+l.ex.map(e=>`• ${e[0]}: ${e[1]}`).join('\n'):'');
+const weightOn=d=>weighins().find(w=>w.date===d);
+
+function dayAnswer(d,want,meal){
+  const e=D.diary[d]||{food:[],events:[]},future=d>today,out=[];
+  if(want.food){
+    let f=e.food;
+    if(meal){const hit=f.filter(x=>x.toLowerCase().startsWith(meal));if(hit.length)f=hit;else if(f.length)out.push(`No separate ${meal} entry; here is what was shared.`)}
+    if(want.planOnly||future){out.push(plannedFood(d,meal)||'No plan for that date.')}
+    else if(f.length)out.push('What you ate:\n'+f.map(x=>'• '+x).join('\n'));
+    else out.push('You did not report your food for this day.\n'+plannedFood(d,meal));
+  }
+  if(want.train){
+    const s=sessions(d);
+    if(want.planOnly||future)out.push(plannedTraining(d));
+    else if(s.length)out.push('Workout:\n'+s.map(sessionText).join('\n'));
+    else out.push('No workout was logged for this day.'+(e.events.length?'':'\n'+plannedTraining(d)));
+  }
+  if(want.weight){const w=weightOn(d);out.push(w?`Weight: ${w.kg} kg${w.note?' ('+w.note+')':''}.`:'No weigh-in on this day.')}
+  if(want.all){
+    if(e.food.length)out.push('Food:\n'+e.food.map(x=>'• '+x).join('\n'));
+    sessions(d).forEach(s=>out.push('Workout: '+sessionText(s)));
+    if(future){out.push(plannedFood(d));out.push(plannedTraining(d))}
+  }
+  if((want.all||want.train||want.weight)&&e.events.length)out.push('Notes:\n'+e.events.map(x=>'• '+x).join('\n'));
+  return `${nice(d)}\n\n`+(out.filter(Boolean).join('\n\n')||'Nothing was shared in the chat for this day.');
+}
+
+const EXERCISES=[['bulgarian|split squat','bulgarian split'],['hack','hack squat'],['back squat','^back squat'],['sumo|goblet','sumo|goblet'],['squat','^back squat'],['deadlift|rdl','deadlift'],['incline.*(barbell|bench)|incline press','incline barbell'],['incline.*(db|dumb)','incline db press|incline dumbbell press'],['bench','^bench press'],['chest press','chest press'],['hip thrust','hip thrust'],['pull.?down','pulldown'],['pull.?up|chin','pull-up|chin-up'],['row','row'],['shoulder|overhead press|military','shoulder press|overhead db press|military'],['lateral','lateral'],['curl','curl'],['tricep|pushdown','tricep'],['leg press','leg press'],['leg ext','leg extension'],['leg curl|hamstring','leg curl|hamstring curl'],['lunge','lunge'],['calf','calf'],['face pull|reverse pec','face pull|reverse pec'],['crunch|abs','crunch|leg raise']];
+function exerciseAnswer(q){
+  const hit=EXERCISES.find(([k])=>new RegExp(k).test(q));if(!hit)return null;
+  const re=new RegExp(hit[1],'i'),rows=[];
+  D.logs.forEach(l=>l.ex.forEach(([n,v])=>{if(re.test(n))rows.push({d:l.date,n,v})}));
+  if(!rows.length)return'I could not find that exercise in your logged sessions.';
+  let best=null;
+  rows.forEach(r=>{if(/assist\)|pull-up|chin-up|raise$|crunch$/i.test(r.n)&&!/lateral|calf/i.test(r.n))return;
+    r.v.split('·').forEach(s=>{if(/^\s*(Bar|BW|Setting)|^\s*\d+ × /i.test(s))return;const k=parseFloat(s);if(k&&(!best||k>best.k))best={k,d:r.d,s:s.trim(),n:r.n}})});
+  return (best?`Heaviest logged: ${best.s}${/kg/.test(best.s)?'':' (kg)'} on ${fmt(best.d)} (${best.n}).\n\n`:'')+'History:\n'+rows.map(r=>`• ${fmt(r.d)} – ${r.n}: ${r.v}`).join('\n');
+}
+
+const STOP=new Set('a an the i me my we you your did do does was were is are am be been have has had what when which how why who where on in at of to for from with and or it this that any can could should would will about tell show give please there all much many some'.split(' '));
+function search(q){
+  const words=q.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!STOP.has(w)).map(w=>w.length>4?w.replace(/(ing|ed|es|s)$/,''):w);
+  if(!words.length)return null;
+  const pool=[];
+  Object.entries(D.diary).forEach(([d,e])=>e.food.concat(e.events).forEach(x=>pool.push({d,x})));
+  D.extras.forEach(p=>p.items.forEach(i=>pool.push({d:null,x:`${p.name} – ${i.n}: ${i.s}${i.cue?' ('+i.cue+')':''}`})));
+  const scored=pool.map(r=>({...r,s:words.filter(w=>r.x.toLowerCase().includes(w)).length})).filter(r=>r.s);
+  if(!scored.length)return null;
+  const max=Math.max(...scored.map(r=>r.s)),top=scored.filter(r=>r.s===max);
+  return `Found ${top.length} mention${top.length>1?'s':''}:\n`+top.slice(-10).map(r=>`• ${r.d?fmt(r.d)+': ':''}${r.x}`).join('\n')+(top.length>10?'\n(showing the latest 10)':'');
+}
+
+function answer(raw){
+  const q=raw.toLowerCase().replace(/[’']/g,'').replace(/\s+/g,' ').trim();
+  const w=weighins(),last=w[w.length-1];
+  if(/^(hi|hello|hey|thanks|thank you|ok)\b/.test(q)&&q.length<20)return'Hi! Ask me about any day since 27 September – food, workouts, weight, plans or what the coach said.';
+  if(/calorie|kcal|protein|carbs|macro/.test(q)&&!findDates(q).dates.length)return'No calorie or protein numbers were set in your plans. Ask your coach, or ask me what was on the menu for a day.';
+  if(/(pain|hurt|dizz|faint|breathless|medicine|tablet|injur)/.test(q)&&/(should|can|what do|help|\?)/.test(q))return'I cannot give medical advice. Please speak to a doctor and tell your coach.\n\n'+(search(q)||'');
+  if(/wedding|days left|how (long|many days)|mehendi|sangeet|reception|haldi/.test(q))return `${Math.max(0,Math.ceil((t(D.wedding)-t(today))/DAY))} days to go.\n`+D.events.map(e=>`• ${e[0]}: ${e[1]}`).join('\n');
+  const {dates,month,week}=findDates(q);
+  if(/body (scan|fat|comp)|\bbca\b|inbody|muscle|\bbmi\b|\bbmr\b|metabolic/.test(q)&&!/train|workout/.test(q))return `Body scans, ${D.inbody.dates.join(', ')}:\n`+D.inbody.rows.map(r=>`• ${r[0]}: ${r[2].map(x=>x??'–').join(' → ')} ${r[1]}`).join('\n')+'\n'+D.inbody.note;
+  if(/measurement|waist|hips|chest size|thigh/.test(q))return `Measurements on ${D.measure.date}:\n`+D.measure.rows.map(r=>`• ${r[0]}: ${r[1]} cm`).join('\n')+'\nNo later measurements were shared.';
+  const meal=(q.match(/breakfast|lunch|snack|dinner/)||[])[0];
+  const want={
+    food:!!meal||/\b(eat|ate|eaten|food|diet|meal|menu|calorie|kcal|protein|carb|macro|nutrition|drink|drank)/.test(q),
+    train:/work\s?out|exercis|train|gym|cardio|walk|lift|session/.test(q),
+    weight:/\bweigh(t|ed)?\b/.test(q)&&!/weight training|weights/.test(q),
+    planOnly:/should|plan|supposed|prescribed|menu|goal|target/.test(q)
+  };
+  if(!want.food&&!want.train&&!want.weight)want.all=true;
+  if(dates.length===1)return dayAnswer(dates[0],want,meal);
+  if(!dates.length&&/best|heaviest|max|history|progress|how (heavy|much)|lift|squat|deadlift|bench|thrust|press|curl|row|lunge|calf|pulldown|pull.?up|chin/.test(q)&&!/protein|calorie|weight loss/.test(q)){const a=exerciseAnswer(q);if(a)return a}
+  if(dates.length>1){
+    const ex=exerciseAnswer(q);
+    if(want.weight){const x=w.filter(p=>dates.includes(p.date));return x.length?x.map(p=>`• ${fmt(p.date)}: ${p.kg} kg`).join('\n'):'No weigh-ins in that period.'}
+    if((want.planOnly||week&&!/\b(ate|did|logged)\b/.test(q))&&want.food){const p=D.diets[(weekOf(dates[0])||weeks[weeks.length-1]).diet];return p?`${p.name}: ${p.style}.\nAsk for a single day to see its meals.`:'No diet plan was running then.'}
+    const lines=[];
+    dates.forEach(d=>{const e=D.diary[d],s=sessions(d),b=[];
+      if(want.food&&e&&e.food.length)b.push(e.food.join(' '));
+      if(want.train&&s.length)b.push(s.map(x=>x.title+(x.note?' ('+x.note+')':'')).join(', '));
+      if(want.all){if(s.length)b.push(s.map(x=>x.title).join(', ')+'.');if(e)b.push(e.events.concat(e.food).join(' '))}
+      if(b.length)lines.push(`• ${nice(d)}: ${b.join(' ')}`)});
+    if(!lines.length)return'Nothing was shared for that period.';
+    return (month&&lines.length>12?lines.slice(-12).concat('(latest 12 days; ask for a date to see more)'):lines).join('\n')+(ex&&want.train?'\n\n'+ex:'');
+  }
+  if(want.weight||/lost|kgs?\b/.test(q))return `Latest: ${last.kg} kg on ${fmt(last.date)}. At sign-up: ${D.start} kg. Change: ${last.kg>D.start?'+':''}${(last.kg-D.start).toFixed(1)} kg. No target weight has been set.\n\nAll weigh-ins:\n`+w.map(p=>`• ${fmt(p.date)}: ${p.kg} kg`).join('\n');
+  if(want.planOnly&&(want.food||want.train))return dayAnswer(today,want,meal);
+  const found=search(q);if(found)return found;
+  return'I could not find that in the chat history or plans. Try a date ("what did I eat on 5 Oct"), an exercise ("best bench press"), "weight", "body scan", or a word like "neck" or "whey".';
+}
+
+function bubble(text,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=text;$('thread').appendChild(d);return d}
+function ask(q){
+  bubble(q,true);
+  let a;try{a=answer(q)}catch(err){a='Sorry, I could not work that one out. Try asking with a date.'}
+  log('Question',q,a.trim());
+  const el=bubble(a.trim()),th=$('thread');th.scrollTop=el.offsetTop-th.offsetTop-40;
+}
+function initBot(){
+  $('botbtn').hidden=false;
+  const open=v=>{$('bot').hidden=!v;$('botbtn').hidden=v;if(v)$('bq').focus()};
+  $('botbtn').onclick=()=>open(true);$('botclose').onclick=()=>open(false);
+  $('navask').onclick=e=>{e.preventDefault();open(true)};
+  $('bform').onsubmit=e=>{e.preventDefault();const q=$('bq').value.trim();if(q){$('bq').value='';ask(q)}};
+  bubble('Hi '+D.client.split(' ')[0]+', good to have you back. Ask me anything from your chat history and plans since 27 September.');
+  ['What did I eat on 5 Oct?','Best bench press','What should I eat tomorrow?','How is my weight?'].forEach(q=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=()=>ask(q);$('bchips').appendChild(b)});
+}
+
+/* ---------- activity log: sent to the GroomFit Google Sheet ---------- */
+const LOG_URL='https://script.google.com/macros/s/AKfycbycL_BoBbobG_oLG5PeKfXiaYj3gRDnlr-vj9BsDQwYUg5IQQcj7iISUesBbCPmTvQXhA/exec';
+const visit=Math.random().toString(36).slice(2,10);
+let visitor='';
+function log(event,detail='',answer=''){
+  if(!LOG_URL)return;
+  const body=JSON.stringify({name:visitor,event:'GroomFit: '+event,detail,answer:answer.slice(0,800),device:navigator.userAgent,visit});
+  fetch(LOG_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body}).catch(()=>{});
+}
+$('lnote').hidden=!LOG_URL;
+$('app').addEventListener('click',e=>{
+  const b=e.target.closest('.navbtns a,[data-w],[data-tab],[data-d],#botbtn,#wabtn,#invbtn,#objbtn');
+  if(b)log('Clicked',(b.dataset.w!=null?'Week: ':b.dataset.tab?'Tab: ':b.dataset.d!=null?'Day: ':'Button: ')+b.innerText.replace(/\s+/g,' ').trim());
+},true);
+
+function start(j){
+  D=j;weeks=D.weeks;
+  $('lock').hidden=true;$('app').hidden=false;
+  $('who').textContent='Prepared for '+D.client;
+  const first=D.client.split(' ')[0];
+  const wa=m=>'https://wa.me/919588859960?text='+encodeURIComponent('Hi GroomFit, this is '+(visitor||first)+'. '+m);
+  $('wabtn').href=wa('I have a question about my plan.');
+  $('hello').textContent='Welcome back, '+first+'. Strong restart. Keep showing up.';
+  $('momentum').textContent='Keep up the momentum, '+first+'.';
+  wi=weeks.findIndex(w=>inWeek(today,w));if(wi<0)wi=weeks.length-1;
+  day=inWeek(today,weeks[wi])?now.getDay():0;
+  statics();progress();rail();show();initBot();
+  $('navweek').onclick=e=>{e.preventDefault();let i=weeks.findIndex(w=>inWeek(today,w));if(i<0)i=weeks.length-1;wi=i;day=inWeek(today,weeks[i])?now.getDay():0;tab='food';rail();show();$('plan').scrollIntoView()};
+  let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;chart(weighins())}});
+}
+async function unlock(pass){
+  const res=await fetch('data.enc',{cache:'no-cache'});if(!res.ok)throw new Error('load');
+  const b=new Uint8Array(await res.arrayBuffer());
+  const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:600000},base,{name:'AES-GCM',length:256},false,['decrypt']);
+  const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},key,b.slice(28));
+  return JSON.parse(new TextDecoder().decode(plain));
+}
+$('lock').onsubmit=async e=>{e.preventDefault();visitor=$('vname').value.trim();if(!visitor){$('lstat').textContent='Please enter your name.';return}$('open').disabled=true;$('lstat').textContent='Opening…';
+  try{start(await unlock($('pw').value.trim().toLowerCase()));log('Opened report')}
+  catch(err){if(err.message!=='load')log('Wrong password');$('lstat').textContent=err.message==='load'?'The report did not load. Reload the page.':'That password did not work.';$('open').disabled=false}
+};
+})();
+</script>
+</body>
+</html>
